@@ -1,0 +1,56 @@
+{
+  "_comentario": "Entradas a AÑADIR a los arrays de hooks de ~/.claude/settings.json (no reemplazan las existentes). El hook es no-op si BARRA_THEME != campeones26. Aplicar con OK de Rafa; ojo: el hook Stop actual ya suena (afplay Glass.aiff), valorar quitarlo mientras el tema esté activo para no solapar sonidos.",
+  "env": {
+    "BARRA_THEME": "campeones26"
+  },
+  "hooks": {
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "bash \"/Users/rafaeltunonsanchez/barra/themes/campeones26_hook.sh\" gol",
+            "async": true
+          }
+        ]
+      }
+    ],
+    "PreCompact": [
+      {
+        "matcher": "auto",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "bash \"/Users/rafaeltunonsanchez/barra/themes/campeones26_hook.sh\" hidratacion"
+          }
+        ]
+      }
+    ],
+    "SessionStart": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "bash \"/Users/rafaeltunonsanchez/barra/themes/campeones26_hook.sh\" sesion"
+          }
+        ]
+      }
+    ],
+    "PostToolUse": [
+      {
+        "matcher": "Bash",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "bash \"/Users/rafaeltunonsanchez/barra/themes/campeones26_hook.sh\" var",
+            "async": true
+          }
+        ]
+      }
+    ]
+  },
+  "statusLine": {
+    "type": "command",
+    "command": "/Users/rafaeltunonsanchez/barra/barra.sh"
+  }
+}
