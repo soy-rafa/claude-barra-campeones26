@@ -4,16 +4,18 @@ Tema de statusline para Claude Code que celebra el Mundial 2026 (1-0 a Argentina
 
 ## Qué hace
 
-| Métrica real | En el tema |
+Cada evento tiene 16 variaciones de mensaje (elegidas por el timestamp del evento) para que nunca se repita el mismo cántico dos tareas seguidas.
+
+| Métrica real | En el tema (homenaje a hechos reales de la final) |
 |---|---|
-| Modelo | Alineación: Opus "Once de gala", Sonnet "Titular", Haiku "Rotación", otros "Fichaje ⭐". Cambio de modelo: tablilla 🔁 unos segundos |
-| % de contexto | Minuto de partido: 0-45' primera parte (césped), 46-90' segunda (gualda), prórroga en rojo y "min 106' 🔥" en zona crítica |
-| Compactación | 💧 PAUSA DE HIDRATACIÓN |
+| Modelo | Alineación: Opus "Once de gala", Sonnet "Titular", Haiku "La Perla (19)" (Lamine), otros "Fichaje ⭐". Cambio de modelo: tablilla 🔁; con contexto >80%, "como Nico en el 98'" |
+| % de contexto | Minuto de partido: 0-45' primera parte (césped), 46-90' segunda (gualda), prórroga en rojo y "min 106' 🔥 el minuto de Ferran" en zona crítica |
+| Compactación | 💧 PAUSA DE HIDRATACIÓN, con el cántico "Cucurella se come una paella" 🥘 entre las 16 variaciones |
 | Ventana 5h agotada | ⏱ "La Roja vuelve en 1h 58m" (tiempo real de reset) |
-| Cuota semanal | Fase del torneo: Grupos → Octavos → Cuartos → Semis → LA FINAL. Al 100%: 🏆 "Final jugada. Próximo torneo en Xd Yh" |
-| Sentinel de seguridad | El portero: 🧤 "Portería a cero" / 🚨 "Córner en contra (⚑N)" / 🥅 "¡Sin portero!" si está OFF |
-| Fin de tarea (hook Stop) | ⚽ ¡GOOOL! ESP 1-0 BUG 🏆 con confeti y sonido |
-| Tests/lint (PostToolUse) | 📺 VAR: gol válido / 🟨 tarjeta amarilla (N avisos) / 🟥 gol anulado |
+| Cuota semanal | Camino real del torneo: Grupos → Octavos (3-0 Austria) → Cuartos (1-0 Portugal) → Semis (2-0 Francia) → LA FINAL (vs Argentina). Al 100%: 🏆 "Rodri levanta la Copa" |
+| Sentinel de seguridad | Unai Simón: 🧤 "Unai: imbatido N'" (minutos de sesión sin alertas); pasa de 650' y bate el récord de Zenga, como en el Mundial. Alerta → 🚨 córner en contra. OFF → 🥅 sin portero |
+| Fin de tarea (hook Stop) | ⚽ ¡GOOOL DE FERRAN! con confeti, sonido y marcador acumulado del día: ESP N-0 BUG (N = tareas terminadas hoy) |
+| Tests/lint (PostToolUse) | 📺 VAR: verde = gol válido; warnings = 🟨 amarilla; DOS amarillas seguidas = 🟥 expulsión (como Enzo en el 92'); tests rojos = 🟥 gol anulado, pisotón de Merino (el de Nico en el 105') |
 | /clear o compactado | ⚽ SEGUNDA PARTE al arrancar |
 | Rama git | main = 🏟 MetLife, otras = 🎽 entreno (solo en terminal ancho) |
 
