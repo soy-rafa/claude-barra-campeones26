@@ -9,7 +9,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "bash \"/Users/rafaeltunonsanchez/barra/themes/campeones26_hook.sh\" gol",
+            "command": "bash \"$HOME/barra/themes/campeones26_hook.sh\" gol",
             "async": true
           }
         ]
@@ -21,7 +21,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "bash \"/Users/rafaeltunonsanchez/barra/themes/campeones26_hook.sh\" hidratacion"
+            "command": "bash \"$HOME/barra/themes/campeones26_hook.sh\" hidratacion"
           }
         ]
       }
@@ -31,7 +31,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "bash \"/Users/rafaeltunonsanchez/barra/themes/campeones26_hook.sh\" sesion"
+            "command": "bash \"$HOME/barra/themes/campeones26_hook.sh\" sesion"
           }
         ]
       }
@@ -42,7 +42,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "bash \"/Users/rafaeltunonsanchez/barra/themes/campeones26_hook.sh\" var",
+            "command": "bash \"$HOME/barra/themes/campeones26_hook.sh\" var",
             "async": true
           }
         ]
@@ -51,6 +51,6 @@
   },
   "statusLine": {
     "type": "command",
-    "command": "/Users/rafaeltunonsanchez/barra/barra.sh"
+    "command": "$HOME/barra/barra.sh"
   }
 }
