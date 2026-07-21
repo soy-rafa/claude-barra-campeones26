@@ -19,7 +19,9 @@ elif [ -n "$model_display" ]; then
 else
     model="Claude"
 fi
-effort=$(echo "$input" | jq -r '.output_config.effort // "med"')
+# Nivel de esfuerzo: la clave real del payload es .effort.level (issue #11);
+# se mantiene .output_config.effort como fallback por compatibilidad.
+effort=$(echo "$input" | jq -r '.effort.level // .output_config.effort // "med"')
 cwd=$(echo "$input"    | jq -r '.workspace.current_dir // .cwd // ""')
 ctx_pct=$(echo "$input" | jq -r '.context_window.used_percentage // 0' | awk '{printf "%d", $1}')
 tok_in=$(echo "$input"  | jq -r '.context_window.total_input_tokens // 0')
