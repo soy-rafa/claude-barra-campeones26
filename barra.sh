@@ -19,7 +19,9 @@ elif [ -n "$model_display" ]; then
 else
     model="Claude"
 fi
-effort=$(echo "$input" | jq -r '.output_config.effort // "med"')
+# Nivel de esfuerzo: la clave real del payload es .effort.level (issue #11);
+# se mantiene .output_config.effort como fallback por compatibilidad.
+effort=$(echo "$input" | jq -r '.effort.level // .output_config.effort // "med"')
 cwd=$(echo "$input"    | jq -r '.workspace.current_dir // .cwd // ""')
 ctx_pct=$(echo "$input" | jq -r '.context_window.used_percentage // 0' | awk '{printf "%d", $1}')
 tok_in=$(echo "$input"  | jq -r '.context_window.total_input_tokens // 0')
@@ -34,7 +36,9 @@ rl_7d_reset=$(echo "$input" | jq -r '.rate_limits.seven_day.resets_at // 0')
 # Unica fuente programatica del epoch de reset: el daemon lo lee al detectar
 # un corte por limite para saber hasta cuando esperar.
 rl_json=$(echo "$input" | jq -c '.rate_limits // empty' 2>/dev/null)
-if [ -n "$rl_json" ]; then
+# BARRA_NO_USAGE_CACHE=1: no escribir el cache (payloads simulados del demo no
+# deben pisar los datos reales que lee el daemon de auto-resume)
+if [ -n "$rl_json" ] && [ -z "$BARRA_NO_USAGE_CACHE" ]; then
     uc="$HOME/.claude/usage-cache.json"
     printf '{"ts":%s,"rate_limits":%s}\n' "$(date +%s)" "$rl_json" >"${uc}.tmp" 2>/dev/null && mv "${uc}.tmp" "$uc" 2>/dev/null
 fi
@@ -150,6 +154,8 @@ fi
 # Lee ~/.claude/sentinel/stats.json (lo escribe el hook vía sentinel_stats).
 # Ausente/limpio -> no añade nada. Bash+jq puro, sin Python por tick.
 sntl_extra=""
+sntl_flagged=0
+sntl_ai=0
 SNTL_STATS="$HOME/.claude/sentinel/stats.json"
 if [ -f "$SNTL_STATS" ] && command -v jq >/dev/null 2>&1; then
     sntl_today=$(date -u +%Y-%m-%d)
@@ -159,6 +165,27 @@ if [ -f "$SNTL_STATS" ] && command -v jq >/dev/null 2>&1; then
     case "$sntl_ai" in ''|*[!0-9]*) sntl_ai=0 ;; esac
     [ "$sntl_flagged" -gt 0 ] && sntl_extra="${sntl_extra} \033[1;33m⚑${sntl_flagged}\033[0m"
     [ "$sntl_ai" -gt 0 ]      && sntl_extra="${sntl_extra} \033[1;36mAI:$(fmt_n "$sntl_ai")\033[0m"
+fi
+
+# ── Capa de temas ──────────────────────────────────────────────────────────
+# Tema activo via BARRA_THEME o ~/.claude/barra_theme (primera línea).
+# Un tema es un .sh en themes/ (junto a este script) o en ~/.claude/barra_themes/
+# que define barra_theme_render y usa las variables ya calculadas arriba.
+# Sin tema (o tema inexistente): la salida por defecto de abajo, intacta.
+_theme="${BARRA_THEME:-}"
+if [ -z "$_theme" ] && [ -f "$HOME/.claude/barra_theme" ]; then
+    _theme=$(head -1 "$HOME/.claude/barra_theme" 2>/dev/null | tr -d '[:space:]')
+fi
+if [ -n "$_theme" ]; then
+    _barra_dir="$(cd "$(dirname "${BASH_SOURCE[0]}")" 2>/dev/null && pwd)"
+    for _tf in "$_barra_dir/themes/${_theme}.sh" "$HOME/.claude/barra_themes/${_theme}.sh"; do
+        if [ -f "$_tf" ]; then
+            # shellcheck source=/dev/null
+            source "$_tf"
+            barra_theme_render
+            exit 0
+        fi
+    done
 fi
 
 # ── Salida ─────────────────────────────────────────────────────────────────
